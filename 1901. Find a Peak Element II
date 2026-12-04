@@ -1,0 +1,27 @@
+class Solution:
+    def findPeakGrid(self, mat: list[list[int]]) -> list[int]:
+        rows = len(mat)
+        cols = len(mat[0])
+        left, right = 0, cols - 1
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            # Find row index with the maximum value in column `mid`
+            max_row = 0
+            for r in range(1, rows):
+                if mat[r][mid] > mat[max_row][mid]:
+                    max_row = r
+
+            curr = mat[max_row][mid]
+            left_val = mat[max_row][mid - 1] if mid - 1 >= 0 else -1
+            right_val = mat[max_row][mid + 1] if mid + 1 < cols else -1
+
+            if curr > left_val and curr > right_val:
+                return [max_row, mid]
+            elif right_val > curr:
+                left = mid + 1
+            else:
+                right = mid - 1
+
+        return [-1, -1]

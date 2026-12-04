@@ -1,0 +1,44 @@
+class Solution:
+    def numDecodings(self, s: str) -> int:
+        MOD = 10**9 + 7
+        if not s or s[0] == "0":
+            return 0
+
+        # prev2 = dp[i - 2], prev1 = dp[i - 1]
+        prev2 = 1
+        prev1 = 9 if s[0] == "*" else 1
+
+        for i in range(1, len(s)):
+            c1 = s[i - 1]  # previous char (first of a 2-char pair)
+            c2 = s[i]      # current char (single char or second of a pair)
+
+            # 1. Ways using single character c2
+            if c2 == "*":
+                one_char = 9 * prev1
+            elif c2 != "0":
+                one_char = prev1
+            else:
+                one_char = 0
+
+            # 2. Ways using two characters c1 + c2
+            if c1 == "*" and c2 == "*":
+                two_char = 15 * prev2
+            elif c1 == "*":
+                # '*' can be '1' or '2' for '0'..'6', or only '1' for '7'..'9'
+                ways_for_pair = 2 if "0" <= c2 <= "6" else 1
+                two_char = ways_for_pair * prev2
+            elif c2 == "*":
+                if c1 == "1":
+                    two_char = 9 * prev2
+                elif c1 == "2":
+                    two_char = 6 * prev2
+                else:
+                    two_char = 0
+            else:
+                val = int(c1 + c2)
+                two_char = prev2 if 10 <= val <= 26 else 0
+
+            curr = (one_char + two_char) % MOD
+            prev2, prev1 = prev1, curr
+
+        return prev1

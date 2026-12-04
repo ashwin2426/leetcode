@@ -1,0 +1,15 @@
+from collections import Counter
+import math
+
+
+class Solution:
+    def numRabbits(self, answers: list[int]) -> int:
+        freq = Counter(answers)
+        total = 0
+
+        for k, count in freq.items():
+            group_size = k + 1
+            groups = math.ceil(count / group_size)
+            total += groups * group_size
+
+        return total

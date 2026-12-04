@@ -1,0 +1,48 @@
+import heapq
+from collections import defaultdict
+
+
+class Twitter:
+    def __init__(self) -> None:
+        self.time = 0
+        # userId -> list of (-timestamp, tweetId)
+        self.tweets: dict[int, list[tuple[int, int]]] = defaultdict(list)
+        # followerId -> set of followeeId
+        self.following: dict[int, set[int]] = defaultdict(set)
+
+    def postTweet(self, userId: int, tweetId: int) -> None:
+        self.time += 1
+        # Store negative timestamp so heapq acts as a max-heap by recency
+        self.tweets[userId].append((-self.time, tweetId))
+
+    def getNewsFeed(self, userId: int) -> list[int]:
+        min_heap: list[tuple[int, int, int, int]] = []
+        sources = self.following[userId] | {userId}
+
+        for uid in sources:
+            user_tweets = self.tweets.get(uid)
+            if user_tweets:
+                idx = len(user_tweets) - 1
+                neg_time, tid = user_tweets[idx]
+                min_heap.append((neg_time, tid, uid, idx))
+
+        heapq.heapify(min_heap)
+        feed: list[int] = []
+
+        while min_heap and len(feed) < 10:
+            neg_time, tid, uid, idx = heapq.heappop(min_heap)
+            feed.append(tid)
+            if idx > 0:
+                prev_idx = idx - 1
+                prev_neg_time, prev_tid = self.tweets[uid][prev_idx]
+                heapq.heappush(min_heap, (prev_neg_time, prev_tid, uid, prev_idx))
+
+        return feed
+
+    def follow(self, followerId: int, followeeId: int) -> None:
+        if followerId != followeeId:
+            self.following[followerId].add(followeeId)
+
+    def unfollow(self, followerId: int, followeeId: int) -> None:
+        if followerId != followeeId:
+            self.following[followerId].discard(followeeId)

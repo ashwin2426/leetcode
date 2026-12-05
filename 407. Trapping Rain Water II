@@ -1,0 +1,47 @@
+import heapq
+
+
+class Solution:
+    def trapRainWater(self, heightMap: list[list[int]]) -> int:
+        m = len(heightMap)
+        n = len(heightMap[0])
+        if m < 3 or n < 3:
+            return 0
+
+        min_heap: list[tuple[int, int, int]] = []
+        visited = [[False] * n for _ in range(m)]
+
+        # Seed the priority queue with all outer boundary cells
+        for r in range(m):
+            for c in (0, n - 1):
+                if not visited[r][c]:
+                    visited[r][c] = True
+                    heapq.heappush(min_heap, (heightMap[r][c], r, c))
+
+        for c in range(n):
+            for r in (0, m - 1):
+                if not visited[r][c]:
+                    visited[r][c] = True
+                    heapq.heappush(min_heap, (heightMap[r][c], r, c))
+
+        directions = ((1, 0), (-1, 0), (0, 1), (0, -1))
+        trapped_water = 0
+
+        while min_heap:
+            boundary_height, r, c = heapq.heappop(min_heap)
+
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < m and 0 <= nc < n and not visited[nr][nc]:
+                    visited[nr][nc] = True
+                    neighbor_height = heightMap[nr][nc]
+
+                    # Water level at (nr, nc) is capped by the lowest boundary wall reaching it
+                    if neighbor_height < boundary_height:
+                        trapped_water += boundary_height - neighbor_height
+
+                    # The effective wall height pushed into the heap cannot drop below boundary_height
+                    effective_height = max(boundary_height, neighbor_height)
+                    heapq.heappush(min_heap, (effective_height, nr, nc))
+
+        return trapped_water

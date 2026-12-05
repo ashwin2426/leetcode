@@ -1,0 +1,5 @@
+class Solution:
+    def checkRecord(self, s: str) -> bool:
+        # Must have strictly fewer than 2 total absences ('A')
+        # and never 3 or more consecutive lates ('L')
+        return s.count("A") < 2 and "LLL" not in s

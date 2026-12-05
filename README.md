@@ -8,10 +8,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Hash Table
 |  |
 | ------- |
+| [0387-first-unique-character-in-a-string](https://github.com/ashwin2426/leetcode/tree/master/0387-first-unique-character-in-a-string) |
 | [2115-find-all-possible-recipes-from-given-supplies](https://github.com/ashwin2426/leetcode/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 ## String
 |  |
 | ------- |
+| [0387-first-unique-character-in-a-string](https://github.com/ashwin2426/leetcode/tree/master/0387-first-unique-character-in-a-string) |
 | [2115-find-all-possible-recipes-from-given-supplies](https://github.com/ashwin2426/leetcode/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 ## Graph Theory
 |  |
@@ -25,4 +27,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [2115-find-all-possible-recipes-from-given-supplies](https://github.com/ashwin2426/leetcode/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
+## Queue
+|  |
+| ------- |
+| [0387-first-unique-character-in-a-string](https://github.com/ashwin2426/leetcode/tree/master/0387-first-unique-character-in-a-string) |
+## Counting
+|  |
+| ------- |
+| [0387-first-unique-character-in-a-string](https://github.com/ashwin2426/leetcode/tree/master/0387-first-unique-character-in-a-string) |
 <!---LeetCode Topics End-->
